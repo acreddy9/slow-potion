@@ -9,13 +9,37 @@ const router = createRouter({
       name: 'home',
       component: HomeView,
     },
+    // {
+    //   path: '/setlist',
+    //   name: 'setlist',
+    //   // route level code-splitting
+    //   // this generates a separate chunk (Setlist.[hash].js) for this route
+    //   // which is lazy-loaded when the route is visited.
+    //   component: () => import('../views/SetlistView.vue'),
+    // },
     {
-      path: '/about',
-      name: 'about',
+      path: '/setlist',
+      name: 'setlist',
       // route level code-splitting
-      // this generates a separate chunk (About.[hash].js) for this route
+      // this generates a separate chunk (Gallery.[hash].js) for this route
       // which is lazy-loaded when the route is visited.
-      component: () => import('../views/AboutView.vue'),
+      component: () => import('../views/SetlistView.vue'),
+    },
+    {
+      path: '/gallery',
+      name: 'gallery',
+      // route level code-splitting
+      // this generates a separate chunk (Gallery.[hash].js) for this route
+      // which is lazy-loaded when the route is visited.
+      component: () => import('../views/GalleryView.vue'),
+    },
+    {
+      path: '/contact',
+      name: 'contact',
+      // route level code-splitting
+      // this generates a separate chunk (Contact.[hash].js) for this route
+      // which is lazy-loaded when the route is visited.
+      component: () => import('../views/ContactView.vue'),
     },
   ],
 })

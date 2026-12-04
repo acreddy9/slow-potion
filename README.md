@@ -41,10 +41,11 @@ npm install
 npm run dev
 ```
 
-#### Type-Check, Compile and Minify for Production
+#### Build and deploy
+This command is configured in package.json. It first calls the `predeploy` script (which just runs `npm run build`), then pushes the contents of the output `dist` folder to a branch called gh-pages. In settings, GitHub Pages needs to be configured to deploy from the gh-pages branch.
 
 ```sh
-npm run build
+npm run deploy
 ```
 
 #### Lint with [ESLint](https://eslint.org/)
@@ -52,3 +53,4 @@ npm run build
 ```sh
 npm run lint
 ```
+
