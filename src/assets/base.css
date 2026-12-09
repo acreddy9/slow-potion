@@ -1,7 +1,8 @@
 /* color palette from <https://github.com/vuejs/theme> */
 :root {
   --turquoise: #23686f;
-  --purple: #7158c2;
+  --fuschia: #6b2052;
+  --purple: #4f3690;
 
   --vt-c-white: #ffffff;
   --vt-c-white-soft: #f8f8f8;
