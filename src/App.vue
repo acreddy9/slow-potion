@@ -41,7 +41,7 @@ header {
   max-height: 100vh;
   width: 100%;
   padding: 0.5rem 2rem 0.5rem 1rem;
-  background-color: rgba(255, 255, 255, 0.248);
+  /* background-color: rgba(255, 255, 255, 0.248); */
   display: flex;
   justify-content: space-between;
 }

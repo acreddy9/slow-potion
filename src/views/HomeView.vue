@@ -36,6 +36,7 @@ h1 {
   font-size: 96px;
   text-align: center;
   font-family: "Nosifer", sans-serif;
+  color: var(--deep-pink);
 }
 
 @keyframes fadeInUp {

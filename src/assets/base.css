@@ -1,8 +1,13 @@
 /* color palette from <https://github.com/vuejs/theme> */
 :root {
-  --turquoise: #23686f;
-  --fuschia: #6b2052;
-  --purple: #4f3690;
+  /* --turquoise: #23686f; */
+  /* --fuschia: #6b2052; */
+  /* --purple: #4f3170; */
+  /* --plum: #60306f; */
+  /* --navy: #090f2f; */
+  --white: #ffffff;
+  --moss-green: #7e7430;
+  --deep-pink: #8d2757;
 
   --vt-c-white: #ffffff;
   --vt-c-white-soft: #f8f8f8;
@@ -27,7 +32,7 @@
 
 /* semantic color variables for this project */
 :root {
-  --color-background: var(--purple);
+  --color-background: var(--moss-green);
   --color-background-soft: var(--vt-c-white-soft);
   --color-background-mute: var(--vt-c-white-mute);
 
@@ -42,7 +47,7 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-background: var(--purple);
+    --color-background: var(--moss-green);
     --color-background-soft: var(--vt-c-black-soft);
     --color-background-mute: var(--vt-c-black-mute);
 
