@@ -3,7 +3,9 @@
 
 <template>
   <main>
-    <h1 class="fade-in-up">Slow Potion</h1>
+    <div class="landing">
+      <h1 class="fade-in-up">Slow Potion</h1>
+    </div>
     <div class="next-show">
         <h2 class="subtitle">Next show</h2>
         <p>
@@ -43,9 +45,28 @@ h1 {
   color: var(--deep-pink);
 }
 
+.landing {
+  padding: 5rem;
+}
+
 .next-show {
-  background-color: var(--deep-pink);
+  background-color: var(--transparent-black);
+  color: var(--white);
   border-radius: 10%;
+  padding: 2rem;
+  margin-bottom: 5rem;
+}
+
+.photos {
+  margin-bottom: 5rem;
+}
+
+.bio {
+  margin-bottom: 5rem;
+}
+
+.rediscover {
+  margin-bottom: 5rem;
 }
 
 @keyframes fadeInUp {

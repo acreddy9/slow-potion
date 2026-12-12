@@ -4,7 +4,9 @@
   max-width: 1280px;
   margin: auto;
   padding: 2rem;
-  place-items: center
+  place-items: center;
+  color: var(--white);
+  font-family: "Baloo 2", sans-serif;
 }
 
 a {
@@ -12,13 +14,10 @@ a {
   color: var(--white);
 }
 
-a:hover {
-  color: var(--deep-pink);
-}
-
 .subtitle {
   font-size: 2rem;
   font-family: "Super Funky", sans-serif;
+  color: var(--light-pink)
 }
 
 /* a,

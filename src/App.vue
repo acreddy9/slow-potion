@@ -1,25 +1,41 @@
 <script setup lang="ts">
 import { RouterLink, RouterView } from 'vue-router'
 import IconInstagram from '~icons/ant-design/instagram-outline'
-import IconYoutube from '~icons/ant-design/youtube-filled'
+import IconInstagramFilled from '~icons/ant-design/instagram-filled'
+import IconYoutube from '~icons/ant-design/youtube-outline'
+import IconYoutubeFilled from '~icons/ant-design/youtube-filled'
+import { ref } from 'vue'
+
+const isInstagramHovered = ref(false)
+const isYoutubeHovered = ref(false)
 </script>
 
 <template>
   <header>
     <nav>
       <RouterLink to="/">
-        <img alt="Slow Potion logo" class="home-logo" src="@/assets/potion.png" width="50" height="50" />
+        <img class="home-logo" alt="Slow Potion logo" src="@/assets/potion.png" width="50" height="50" />
       </RouterLink>
-      <RouterLink to="/setlist">Setlist</RouterLink>
-      <RouterLink to="/gallery">Gallery</RouterLink>
-      <RouterLink to="/contact">Contact</RouterLink>
+      <RouterLink class="nav-item" to="/setlist">Setlist</RouterLink>
+      <RouterLink class="nav-item" to="/gallery">Gallery</RouterLink>
+      <RouterLink class="nav-item" to="/contact">Contact</RouterLink>
     </nav>
-    <div class="social-media" target="_blank" rel="noopener">
-      <a href="https://www.instagram.com/slowpotionband/">
-        <icon-instagram class="icon" />
+    <div class="social-media">
+      <a
+        href="https://www.instagram.com/slowpotionband/" target="_blank" rel="noopener"
+        @mouseenter="isInstagramHovered = true" 
+        @mouseleave="isInstagramHovered = false"
+      >
+        <icon-instagram class="icon-btn" v-show="!isInstagramHovered" />
+        <icon-instagram-filled class="icon-btn" v-show="isInstagramHovered" />
       </a>
-      <a href="https://www.youtube.com/@SlowPotionBand" target="_blank" rel="noopener">
-        <icon-youtube class="icon" />
+      <a
+        href="https://www.youtube.com/@SlowPotionBand" target="_blank" rel="noopener"
+        @mouseenter="isYoutubeHovered = true" 
+        @mouseleave="isYoutubeHovered = false"
+      >
+        <icon-youtube class="icon-btn" v-show="!isYoutubeHovered" />
+        <icon-youtube-filled class="icon-btn" v-show="isYoutubeHovered" />
       </a>
       
     </div>
@@ -41,20 +57,31 @@ header {
   max-height: 100vh;
   width: 100%;
   padding: 0.5rem 2rem 0.5rem 1rem;
-  /* background-color: rgba(255, 255, 255, 0.248); */
   display: flex;
   justify-content: space-between;
 }
 
 nav {
-  font-size: 24px;
+  font-size: 1.5rem;
   display: flex;
   align-items: center;
   gap: 2rem;
 }
 
+.nav-item {
+  padding: 0.3rem 1rem;
+  border: 1px solid var(--white);
+  border-radius: 30%;
+}
+
+.nav-item:hover {
+  border-color: var(--deep-pink);
+  background-color: var(--deep-pink);
+}
+
 .home-logo {
   transform: rotate(340deg);
+  /* border-color: red; */
 }
 
 .social-media {
@@ -63,8 +90,12 @@ nav {
   gap: 2rem;
 }
 
-.icon {
+.icon-btn {
   font-size: 2em;
+}
+
+.icon-btn:hover {
+  color: var(--deep-pink);
 }
 
 /* 
