@@ -8,22 +8,20 @@ const router = createRouter({
       path: '/',
       name: 'home',
       component: HomeView,
+      meta: {
+        title: 'Slow Potion'
+      },
     },
-    // {
-    //   path: '/setlist',
-    //   name: 'setlist',
-    //   // route level code-splitting
-    //   // this generates a separate chunk (Setlist.[hash].js) for this route
-    //   // which is lazy-loaded when the route is visited.
-    //   component: () => import('../views/SetlistView.vue'),
-    // },
     {
       path: '/setlist',
       name: 'setlist',
       // route level code-splitting
-      // this generates a separate chunk (Gallery.[hash].js) for this route
+      // this generates a separate chunk (Setlist.[hash].js) for this route
       // which is lazy-loaded when the route is visited.
       component: () => import('../views/SetlistView.vue'),
+      meta: {
+        title: 'Setlist | Slow Potion'
+      },
     },
     {
       path: '/gallery',
@@ -32,6 +30,9 @@ const router = createRouter({
       // this generates a separate chunk (Gallery.[hash].js) for this route
       // which is lazy-loaded when the route is visited.
       component: () => import('../views/GalleryView.vue'),
+      meta: {
+        title: 'Gallery | Slow Potion'
+      },
     },
     {
       path: '/contact',
@@ -40,8 +41,16 @@ const router = createRouter({
       // this generates a separate chunk (Contact.[hash].js) for this route
       // which is lazy-loaded when the route is visited.
       component: () => import('../views/ContactView.vue'),
+      meta: {
+        title: 'Contact | Slow Potion'
+      },
     },
   ],
+})
+
+router.beforeEach((to, from, next) => {
+  document.title = `${to.meta.title}`
+  next()
 })
 
 export default router
