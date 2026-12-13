@@ -25,16 +25,15 @@ const tabs: Tab[] = router.getRoutes().map((route) => {
 <template>
   <!-- Sidebar (mobile) -->
     <a
-      v-show="!isSidebarVisible"
       @click="isSidebarVisible = !isSidebarVisible"
     >
-      <icon-menu-outline class="icon-btn hide-on-desktop" />
+      <icon-menu-outline class="icon-btn menu-btn hide-on-desktop" :class="{ 'icon-hidden': isSidebarVisible }" />
     </a>
     <Transition name="slide">
       <div class="sidebar" v-show="isSidebarVisible">
         <nav>
           <a @click="isSidebarVisible = !isSidebarVisible">
-            <icon-cancel class="cancel-btn hide-on-desktop" />
+            <icon-cancel class="icon-btn cancel-btn hide-on-desktop" />
           </a>
 
           <li v-for="tab in tabs">
@@ -60,7 +59,7 @@ const tabs: Tab[] = router.getRoutes().map((route) => {
             v-if="index == 0"
             :to="tab.route"
           >
-            <img class="home-logo" alt="Slow Potion logo" src="@/assets/potion.png" />
+            <img class="logo" alt="Slow Potion logo" src="@/assets/potion.png" />
           </RouterLink>
 
           <RouterLink
@@ -82,12 +81,16 @@ const tabs: Tab[] = router.getRoutes().map((route) => {
   display: none;
 }
 
+.icon-hidden {
+  visibility: hidden;
+}
+
 .slide-enter-active {
-  transition: all 0.3s ease-out;
+  transition: all 0.2s ease-out;
 }
 
 .slide-leave-active {
-  transition: all 0.3s cubic-bezier(1, 0.5, 0.8, 1);
+  transition: all 0.2s cubic-bezier(1, 0.5, 0.8, 1);
 }
 
 .slide-enter-from,
@@ -102,7 +105,7 @@ const tabs: Tab[] = router.getRoutes().map((route) => {
   left: 0;
   height: 100vh;
   width: 75vw;
-  background-color: var(--almost-opaque-black);
+  background-color: var(--translucent-black);
   backdrop-filter: blur(10px);
   padding: 1.5rem 2rem;
   display: flex;
@@ -110,10 +113,17 @@ const tabs: Tab[] = router.getRoutes().map((route) => {
   justify-content: space-between;
 }
 
+.menu-btn {
+  position: absolute;
+  top: 1.5rem;
+  left: 1.5rem;
+}
+
 .cancel-btn {
   position: absolute;
   top: 1.5rem;
   right: 1.5rem;
+  font-size: 1rem;
 }
 
 nav {
@@ -175,9 +185,9 @@ nav {
     font-weight: normal;
   }
 
-  .home-logo {
-    width: 50px;
-    height: 50px;
+  .logo {
+    width: 3rem;
+    height: 3rem;
     transform: rotate(340deg);
   }
 }

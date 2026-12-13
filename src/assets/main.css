@@ -7,7 +7,6 @@
   /* place-items: center; */
   color: var(--white);
   font-family: "Baloo 2", sans-serif;
-  font-size: 22px;
 }
 
 a {
@@ -37,5 +36,6 @@ li {
   body {
     display: flex;
     place-items: center;
+    font-size: 22px;
   }
 }
