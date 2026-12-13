@@ -1,7 +1,24 @@
+@font-face {
+  font-family: 'Super Funky';
+  src: url('/fonts/SuperFunky.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* color palette from <https://github.com/vuejs/theme> */
 :root {
-  --turquoise: #23686f;
-  --purple: #7158c2;
+  /* --turquoise: #23686f; */
+  /* --fuschia: #6b2052; */
+  --purple: #5c3c72;
+  /* --plum: #60306f; */
+  /* --navy: #090f2f; */
+  --translucent-black: #0000001f;
+  --almost-opaque-black: #000000c8;
+  --white: #f6edd4;
+  --moss-green: #a5983e;
+  --deep-pink: #8d2757;
+  --light-pink: pink;
 
   --vt-c-white: #ffffff;
   --vt-c-white-soft: #f8f8f8;
@@ -26,7 +43,7 @@
 
 /* semantic color variables for this project */
 :root {
-  --color-background: var(--purple);
+  --color-background: var(--moss-green);
   --color-background-soft: var(--vt-c-white-soft);
   --color-background-mute: var(--vt-c-white-mute);
 
@@ -34,14 +51,14 @@
   --color-border-hover: var(--vt-c-divider-light-1);
 
   --color-heading: var(--vt-c-text-light-1);
-  --color-text: var(--vt-c-text-light-1);
+  --color-text: var(--white);
 
   --section-gap: 160px;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-background: var(--purple);
+    --color-background: var(--moss-green);
     --color-background-soft: var(--vt-c-black-soft);
     --color-background-mute: var(--vt-c-black-mute);
 

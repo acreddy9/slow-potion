@@ -3,23 +3,177 @@
 
 <template>
   <main>
-    <h1 class="fade-in-up">Slow Potion</h1>
+    <div class="landing">
+      <h1 class="title fade-in-up">Slow Potion</h1>
+      <img class="logo hide-on-desktop" alt="Slow Potion logo" src="@/assets/potion.png" />
+    </div>
+    <div class="next-show">
+      <!-- TODO: svg of a cauldron? -->
+      <h2 class="subtitle">A show is<br />brewing...</h2>
+      <div class="next-show-details-card">
+        <p class="next-show-details-important">
+          Friday January 15 @ 7PM
+          <br />
+          Day Block Brewing
+        </p>
+        <p class="next-show-details">with The Paramedics</p>
+      </div>
+    </div>
+    <div class="in-line-on-desktop">
+      <div class="photos">
+        <img class="hide-on-mobile" src="@/assets/violin.jpg" width="40%" />
+        <img src="@/assets/front-row.jpg" width="40%" />
+        <img class="hide-on-mobile" src="@/assets/still-into-you.jpg" width="40%" />
+      </div>
+      <p class="bio">
+        Slow Potion is a five-piece cover band based in Minneapolis, Minnesota.
+        Don't be fooled by our name – we play upbeat songs you can't help but sing and dance along to!
+        With rock, pop, indie, and funk hits spanning the '80s to present day, our set has something for everyone.
+      </p>
+    </div>
+    <div class="rediscover">
+      <!-- TODO: svg of a record disc? -->
+      <h2 class="subtitle">
+        Rediscover<br class="hide-when-one-line" /> the hits
+      </h2>
+      <p>We put a tasteful spin on beloved classics while retaining their iconic elements, keeping them fresh yet recognizable</p>
+    </div>
   </main>
 </template>
 
 <style scoped>
+.hide-on-mobile {
+  display: none;
+}
+
 main {
   text-align: center;
 }
 
-h1 {
+.logo {
+  width: 6rem;
+  height: 6rem;
+  transform: rotate(340deg);
+}
+
+.title {
   font-size: 96px;
   text-align: center;
   font-family: "Nosifer", sans-serif;
+  font-size: 4rem;
+  color: var(--deep-pink);
+}
+
+.landing {
+  padding: 5rem;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5rem;
+}
+
+.next-show {
+  background-color: var(--deep-pink);
+  color: var(--white);
+  padding: 5rem 2rem;
+  width: 100vw;
+  margin-inline: -2rem;
+  margin-left: calc(50% - 50vw);
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.next-show-details-card {
+  background-color: var(--translucent-black);
+  padding: 1rem;
+  border-radius: 1rem;
+}
+
+.next-show-details, .next-show-details-important {
+  text-align: left;
+}
+
+.next-show-details-important {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.photos {
+  margin-bottom: 5rem;
+  /* Negative margins cancel the 2rem padding #app sets in main.css,
+     so this wrapper reaches the viewport edges. */
+  margin-inline: -2rem;
+}
+
+/* Full-bleed photos: fill the widened .photos wrapper. */
+img {
+  display: block;
+  width: 100%;
+}
+
+.bio {
+  margin-bottom: 5rem;
+}
+
+.rediscover {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 5rem;
+  padding: 1rem;
+  /* Fixed radius instead of 10%: percentages resolve per-axis, so on
+     this wide, short box they stretch the corners into shallow ellipses. */
+  border-radius: 2rem;
+  border: 1px solid var(--light-pink);
+}
+
+@media (min-width: 464px) {
+  .hide-when-one-line {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hide-on-desktop {
+    display: none;
+  }
+
+  .title {
+    font-size: 7rem;
+  }
+
+  .subtitle {
+    font-size: 56px;
+  }
+
+  .next-show {
+    flex-direction: row;
+    padding: 5rem;
+    justify-content: center;
+    gap: 10rem;
+  }
+
+  .in-line-on-desktop {
+    display: flex;
+    flex-direction: row;
+  }
+
+  .photos {
+    padding: 5rem;
+  }
+
+  .photos img {
+    display: inline-block;
+    width: 30vw;
+    border-radius: 10%;
+  }
 }
 
 @keyframes fadeInUp {
-    from {
+  from {
 		opacity: 0;
 		transform: translateY(20px);
 	}
