@@ -2,14 +2,21 @@
 <html lang="">
   <head>
     <meta charset="UTF-8">
+    <!-- Inline so the first paint is already moss green: in dev the app CSS
+         is injected via JS, and without this the page flashes white first.
+         (#a5983e = --moss-green, same in light and dark schemes.) -->
+    <style>html{background-color:#a5983e}</style>
     <link rel="icon" href="/favicon.ico">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&family=Nosifer&display=swap" rel="stylesheet">
+    <!-- Self-hosted fonts: preload the woff2 files (latin subsets) so they
+         arrive with or before the first paint — no third-party requests.
+         crossorigin is required on font preloads even same-origin.
+         The @font-face rules live in src/assets/base.css. -->
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/Baloo2Variable.woff2">
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/NosiferRegular.woff2">
     <title>Slow Potion</title>
-    <script type="module" crossorigin src="/assets/index-BUZC-VMo.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-jTWWk-Kw.css">
+    <script type="module" crossorigin src="/assets/index-CDXl6stI.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-MlJeiIb5.css">
   </head>
   <body>
     <div id="app"></div>
