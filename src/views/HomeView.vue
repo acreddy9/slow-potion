@@ -7,7 +7,7 @@
       <h1 class="fade-in-up">Slow Potion</h1>
     </div>
     <div class="next-show">
-        <h2 class="subtitle">Next show</h2>
+        <h2 class="subtitle">Our next show is brewing...</h2>
         <p>
           Friday January 15 @ 7PM
           <br />
@@ -50,7 +50,7 @@ h1 {
 }
 
 .next-show {
-  background-color: var(--transparent-black);
+  background-color: var(--translucent-black);
   color: var(--white);
   border-radius: 10%;
   padding: 2rem;

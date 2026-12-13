@@ -13,7 +13,8 @@
   --purple: #5c3c72;
   /* --plum: #60306f; */
   /* --navy: #090f2f; */
-  --transparent-black: #0000001f;
+  --translucent-black: #0000001f;
+  --almost-opaque-black: #000000c8;
   --white: #f6edd4;
   --moss-green: #a5983e;
   --deep-pink: #8d2757;
