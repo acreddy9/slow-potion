@@ -7,7 +7,7 @@
       <h1 class="fade-in-up">Slow Potion</h1>
     </div>
     <div class="next-show">
-        <h2 class="subtitle">Our next show is brewing...</h2>
+        <h2 class="subtitle">A show is brewing...</h2>
         <p>
           Friday January 15 @ 7PM
           <br />
