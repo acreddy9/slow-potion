@@ -4,8 +4,12 @@
 <template>
   <main>
     <div class="landing">
-      <h1 class="title fade-in-up">Slow Potion</h1>
-      <img class="logo hide-on-desktop" alt="Slow Potion logo" src="@/assets/potion.png" />
+      <Transition name="fade-in-up" appear>
+        <h1 class="title">Slow Potion</h1>
+      </Transition>
+      <Transition name="fade-in-rotate" appear>
+        <img class="logo hide-on-desktop" alt="Slow Potion logo" src="@/assets/potion.png" />
+      </Transition>
     </div>
     <div class="next-show">
       <!-- TODO: svg of a cauldron? -->
@@ -34,7 +38,7 @@
     <div class="rediscover">
       <!-- TODO: svg of a record disc? -->
       <h2 class="subtitle">
-        Rediscover<br class="hide-when-one-line" /> the hits
+        Rediscover<br class="removed-when-subtitle-one-line" /> the hits
       </h2>
       <p>We put a tasteful spin on beloved classics while retaining their iconic elements, keeping them fresh yet recognizable</p>
     </div>
@@ -71,7 +75,7 @@ main {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: 5rem;
+  gap: 3rem;
 }
 
 .next-show {
@@ -124,14 +128,30 @@ img {
   gap: 1rem;
   margin-bottom: 5rem;
   padding: 1rem;
-  /* Fixed radius instead of 10%: percentages resolve per-axis, so on
-     this wide, short box they stretch the corners into shallow ellipses. */
   border-radius: 2rem;
   border: 1px solid var(--light-pink);
 }
 
+.fade-in-up-enter-from {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.fade-in-up-enter-active {
+  transition: all 5s ease-out;
+}
+
+.fade-in-rotate-enter-from {
+  opacity: 0;
+  transform: rotate(360deg);
+}
+
+.fade-in-rotate-enter-active {
+  transition: all 3s ease-out;
+}
+
 @media (min-width: 464px) {
-  .hide-when-one-line {
+  .removed-when-subtitle-one-line {
     display: none;
   }
 }
@@ -170,20 +190,5 @@ img {
     width: 30vw;
     border-radius: 10%;
   }
-}
-
-@keyframes fadeInUp {
-  from {
-		opacity: 0;
-		transform: translateY(20px);
-	}
-    to {
-		opacity: 1;
-		transform: translateY(0);
-	}
-}
-
-.fade-in-up {
-    animation: fadeInUp 1s ease-in;
 }
 </style>

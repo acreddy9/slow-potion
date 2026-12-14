@@ -17,6 +17,6 @@ import NavBar from './components/NavBar.vue'
 
 <style scoped>
 footer {
-  place-items: center;
+  text-align: center;
 }
 </style>

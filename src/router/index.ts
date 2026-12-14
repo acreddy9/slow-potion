@@ -48,9 +48,9 @@ const router = createRouter({
   ],
 })
 
-router.beforeEach((to, from, next) => {
+router.beforeEach((to, from) => {
   document.title = `${to.meta.title}`
-  next()
+  return
 })
 
 export default router
