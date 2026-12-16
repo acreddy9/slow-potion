@@ -2,11 +2,28 @@
 <html lang="">
   <head>
     <meta charset="UTF-8">
-    <link rel="icon" href="/favicon.ico">
+    <!-- Inline so the first paint is already moss green: in dev the app CSS
+         is injected via JS, and without this the page flashes white first.
+         (#a5983e = --moss-green, same in light and dark schemes.) -->
+    <style>
+      html { background-color: #a5983e; }
+    </style>
+    <!-- Icon set: the PNGs come first because the mobile/Chromium icon
+         pipelines (iOS Chrome tabs, bookmarks, home-screen add) read them;
+         the ico stays as the classic fallback for desktop and for anything
+         that requests /favicon.ico by convention. apple-touch-icon is the
+         opaque 180px PNG iOS uses for home screen shortcuts. -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+    <link rel="icon" type="image/x-icon" sizes="256x256" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&family=Nosifer&display=swap" rel="stylesheet">
+    <!-- Self-hosted fonts: preload the woff2 files (latin subsets) so they
+         arrive with or before the first paint — no third-party requests.
+         crossorigin is required on font preloads even same-origin.
+         The @font-face rules live in src/assets/base.css. -->
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/Baloo2Variable.woff2">
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/NosiferRegular.woff2">
     <title>Slow Potion</title>
   </head>
   <body>

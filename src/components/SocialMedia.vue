@@ -33,16 +33,15 @@ const isYoutubeHovered = ref(false)
 <style scoped>
 .social-media {
   display: flex;
-  flex-direction: column;
-  justify-content: space-evenly;
-  gap: 2rem;
+  flex-direction: row;
+  gap: 1rem;
 }
 
 @media (min-width: 1024px) {
   .social-media {
     display: flex;
-    flex-direction: row;
     align-items: center;
+    gap: 2rem;
   }
 }
 </style>

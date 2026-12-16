@@ -6,6 +6,25 @@
   font-display: swap;
 }
 
+/* Self-hosted Google Fonts (latin subsets, preloaded from index.html).
+   Baloo 2 is a variable font covering weights 400–800. Both fonts are
+   under the SIL Open Font License — see OFL files in public/fonts. */
+@font-face {
+  font-family: 'Baloo 2';
+  src: url('/fonts/Baloo2Variable.woff2') format('woff2');
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Nosifer';
+  src: url('/fonts/NosiferRegular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* color palette from <https://github.com/vuejs/theme> */
 :root {
   /* --turquoise: #23686f; */
