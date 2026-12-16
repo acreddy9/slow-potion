@@ -8,7 +8,15 @@
     <style>
       html { background-color: #a5983e; }
     </style>
-    <link rel="icon" href="/favicon.ico">
+    <!-- Icon set: the PNGs come first because the mobile/Chromium icon
+         pipelines (iOS Chrome tabs, bookmarks, home-screen add) read them;
+         the ico stays as the classic fallback for desktop and for anything
+         that requests /favicon.ico by convention. apple-touch-icon is the
+         opaque 180px PNG iOS uses for home screen shortcuts. -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+    <link rel="icon" type="image/x-icon" sizes="256x256" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- Self-hosted fonts: preload the woff2 files (latin subsets) so they
          arrive with or before the first paint — no third-party requests.

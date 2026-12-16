@@ -4,8 +4,10 @@ import router from '../router'
 import IconMenuOutline from '~icons/basil/menu-outline'
 import IconCancel from '~icons/fluent-mdl2/cancel'
 import SocialMedia from './SocialMedia.vue'
-import { ref, useTemplateRef } from 'vue'
+import { ref, useTemplateRef, watch, onUnmounted } from 'vue'
 import useClickOutside from '@/main.ts'
+
+const windowHeight = window.screen.availHeight
 
 interface Tab {
   name: string,
@@ -26,6 +28,30 @@ const menuButton = useTemplateRef("menu-btn")
 
 useClickOutside(sidebar, menuButton, () => {
   isSidebarVisible.value = false
+})
+
+// Lock page scrolling while the sidebar overlay is open.
+// overflow: hidden on <html> stops wheel/keyboard scrolling and touch scrolling on Android.
+// touchmove preventDefault() stops touch scrolling on iOS.
+// Still allows scrolling when zoomed-in, but only the content that was visible at 100% zoom, nothing below.
+const blockTouchScroll = (event: TouchEvent) => {
+  if (event.touches.length > 1) return
+  if (event.target instanceof Element && event.target.closest('.sidebar')) return
+  event.preventDefault()
+}
+
+watch(isSidebarVisible, (open) => {
+  document.documentElement.style.overflow = open ? 'hidden' : ''
+  if (open) {
+    document.addEventListener('touchmove', blockTouchScroll, { passive: false })
+  } else {
+    document.removeEventListener('touchmove', blockTouchScroll)
+  }
+})
+
+onUnmounted(() => {
+  document.documentElement.style.overflow = ''
+  document.removeEventListener('touchmove', blockTouchScroll)
 })
 </script>
 
@@ -90,7 +116,13 @@ useClickOutside(sidebar, menuButton, () => {
   z-index: 999;
   top: 0;
   left: 0;
-  height: 100vh;
+
+  /* Fallback for older browsers */
+  min-height: 100vh; 
+  overflow-y: auto;
+
+  height: 100dvh;
+
   width: 75vw;
   background-color: var(--translucent-black);
   backdrop-filter: blur(10px);
@@ -171,7 +203,6 @@ nav {
     top: 0;
     left: 0;
     line-height: 1.5;
-    max-height: 100vh;
     width: 100%;
     padding: 1rem 2rem 1rem 1rem;
     display: flex;

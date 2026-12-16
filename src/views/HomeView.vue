@@ -14,6 +14,8 @@
     <div class="next-show">
       <!-- TODO: svg of a cauldron? -->
       <h2 class="subtitle">A show is<br />brewing...</h2>
+
+      <!-- TODO: post-it note with a pin? -->
       <div class="next-show-details-card">
         <p class="next-show-details-important">
           Friday January 15 @ 7PM
@@ -147,7 +149,7 @@ img {
 }
 
 .fade-in-rotate-enter-active {
-  transition: all 3s ease-out;
+  transition: all 5s ease-out;
 }
 
 @media (min-width: 464px) {

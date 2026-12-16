@@ -21,6 +21,12 @@ export default function useClickOutside(component: Ref, excludeComponent: Ref, c
     return { listener }
 }
 
+// Opt out of the browser's scroll-position restoration. With the default
+// 'auto', a reload or a restored tab reopens the page at the previous scroll
+// offset, so the "initial load" starts slightly scrolled down. Manual makes
+// every load start at the top.
+history.scrollRestoration = 'manual'
+
 const app = createApp(App)
 app.use(router)
 app.mount('#app')
