@@ -1,0 +1,1 @@
+import{o as e,s as t,t as n,u as r}from"./index-CtOWBV-G.js";var i={},a={class:`page`};function o(n,i){return r(),t(`div`,a,[...i[0]||=[e(`div`,{class:`page-header`},[e(`h1`,{class:`title`},`Contact`)],-1),e(`div`,{class:`page-body`},[e(`p`,null,`For booking and other inquries, please email slowpotionmpls@gmail.com`)],-1)]])}var s=n(i,[[`render`,o]]);export{s as default};
