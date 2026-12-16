@@ -1,15 +1,13 @@
 <template>
-  <div class="contact">
-    <h1>Contact</h1>
+  <div class="page">
+    <div class="page-header">
+      <h1 class="title">Contact</h1>
+    </div>
+    <div class="page-body">
+      <p>For booking and other inquries, please email slowpotionmpls@gmail.com</p>
+    </div>
   </div>
 </template>
 
-<style>
-@media (min-width: 1024px) {
-  .contact {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-  }
-}
+<style scoped>
 </style>

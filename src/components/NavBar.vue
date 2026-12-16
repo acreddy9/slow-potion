@@ -199,7 +199,7 @@ nav {
 /* Desktop */
 @media (min-width: 1024px) {
   .top-bar {
-    position: absolute;
+    /* position: absolute; */
     top: 0;
     left: 0;
     line-height: 1.5;
@@ -241,6 +241,10 @@ nav {
     width: 3rem;
     height: 3rem;
     transform: rotate(340deg);
+  }
+
+  .logo:hover {
+    transform: rotate(320deg);
   }
 
   .removed-on-desktop {

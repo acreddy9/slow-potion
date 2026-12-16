@@ -26,20 +26,32 @@ const artists = [
 </script>
 
 <template>
-  <div class="setlist">
-    <h1>Setlist</h1>
-    <p>We cover a variety of pop, rock, and indie music and are always learning new songs to keep our setlist fresh. Here are some of the artists we have covered so far:</p>
-    <p v-for="artist in artists">{{ artist }}</p>
+  <div class="page">
+    <div class="page-header">
+      <h1 class="title">Setlist</h1>
+    </div>
+    <div class="page-body">
+      <p>We cover a variety of pop, rock, and indie music and are always learning new songs to keep our setlist fresh. Here are some of the artists we have covered so far:</p>
+      <div class="artist-list">
+        <div v-for="artist in artists" class="artist">
+          {{ artist }}
+        </div>
+      </div>
+    </div>
   </div>
 </template>
 
 <style>
-@media (min-width: 1024px) {
-  .setlist {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
+.artist-list {
+  margin-top: 3rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
 }
+
+.artist {
+  width: 8rem;
+}
+
+
 </style>

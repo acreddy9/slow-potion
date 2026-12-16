@@ -5,7 +5,7 @@
   <main>
     <div class="landing">
       <Transition name="fade-in-up" appear>
-        <h1 class="title">Slow Potion</h1>
+        <h1 class="title home-title">Slow Potion</h1>
       </Transition>
       <Transition name="fade-in-rotate" appear>
         <img class="logo hide-on-desktop" alt="Slow Potion logo" src="@/assets/potion.png" />
@@ -27,9 +27,9 @@
     </div>
     <div class="in-line-on-desktop">
       <div class="photos">
-        <img class="hide-on-mobile" src="@/assets/violin.jpg" width="40%" />
-        <img src="@/assets/front-row.jpg" width="40%" />
-        <img class="hide-on-mobile" src="@/assets/still-into-you.jpg" width="40%" />
+        <img class="hide-on-mobile" src="@/assets/photos/violin.jpg" width="40%" />
+        <img src="@/assets/photos/front-row.jpg" width="40%" />
+        <img class="hide-on-mobile" src="@/assets/photos/still-into-you.jpg" width="40%" />
       </div>
       <p class="bio">
         Slow Potion is a five-piece cover band based in Minneapolis, Minnesota.
@@ -56,18 +56,14 @@ main {
   text-align: center;
 }
 
+.home-title {
+  font-size: 4rem;
+}
+
 .logo {
   width: 6rem;
   height: 6rem;
   transform: rotate(340deg);
-}
-
-.title {
-  font-size: 96px;
-  text-align: center;
-  font-family: "Nosifer", sans-serif;
-  font-size: 4rem;
-  color: var(--deep-pink);
 }
 
 .landing {
@@ -78,6 +74,9 @@ main {
   justify-content: center;
   align-items: center;
   gap: 3rem;
+
+  /* Offsets #app padding so the content can be vertically centered */
+  margin-top: -2rem;
 }
 
 .next-show {

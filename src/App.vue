@@ -11,12 +11,7 @@ import NavBar from './components/NavBar.vue'
   <RouterView />
 
   <footer>
+    <p>Photo credits: Sarah Lehnertz, Katie</p>
     <p>&copy; Slow Potion 2026</p>
   </footer>
 </template>
-
-<style scoped>
-footer {
-  text-align: center;
-}
-</style>
