@@ -1,0 +1,1 @@
+import{o as e,s as t,t as n,u as r}from"./index-CBJ79lxS.js";var i={},a={class:`page`};function o(n,i){return r(),t(`div`,a,[...i[0]||=[e(`div`,{class:`page-header`},[e(`h1`,{class:`title`},`Page Not Found`)],-1),e(`div`,{class:`page-body`},[e(`p`,null,`Insert silly little game here`)],-1)]])}var s=n(i,[[`render`,o]]);export{s as default};
