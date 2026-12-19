@@ -5,7 +5,7 @@ import IconMenuOutline from '~icons/basil/menu-outline'
 import IconCancel from '~icons/fluent-mdl2/cancel'
 import SocialMedia from './SocialMedia.vue'
 import { ref, useTemplateRef, watch, onUnmounted } from 'vue'
-import useClickOutside from '@/main.ts'
+import useClickOutside from '@/composables/useClickOutside'
 
 const windowHeight = window.screen.availHeight
 

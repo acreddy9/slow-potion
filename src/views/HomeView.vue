@@ -18,9 +18,9 @@
       <!-- TODO: post-it note with a pin? -->
       <div class="next-show-details-card">
         <p class="next-show-details-important">
-          Friday January 15 @ 7PM
+          Saturday March 20
           <br />
-          Day Block Brewing
+          The Terminal Bar
         </p>
         <p class="next-show-details">with The Paramedics</p>
       </div>
