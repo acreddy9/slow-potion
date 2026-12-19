@@ -14,13 +14,18 @@ interface Tab {
   route: string
 }
 
-const tabs: Tab[] = router.getRoutes().map((route) => {
-  const name = route.name?.toString() ?? route.path
-  return {
-    name: name.charAt(0).toUpperCase() + name.slice(1),
-    route: route.path,
-  }
-})
+const tabs: Tab[] = router
+  .getRoutes()
+  // getRoutes() also returns the catch-all 404 route, which is registered
+  // for fallback rendering only and must not show up as a navigation tab.
+  .filter((route) => route.name !== 'not-found')
+  .map((route) => {
+    const name = route.name?.toString() ?? route.path
+    return {
+      name: name.charAt(0).toUpperCase() + name.slice(1),
+      route: route.path,
+    }
+  })
 
 const isSidebarVisible = ref(false)
 const sidebar = useTemplateRef("sidebar")
