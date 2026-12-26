@@ -5,7 +5,7 @@
   <main>
     <div class="landing">
       <Transition name="fade-in-up" appear>
-        <h1 class="title">Slow Potion</h1>
+        <h1 class="title home-title">Slow Potion</h1>
       </Transition>
       <Transition name="fade-in-rotate" appear>
         <img class="logo hide-on-desktop" alt="Slow Potion logo" src="@/assets/potion.png" />
@@ -18,25 +18,27 @@
       <!-- TODO: post-it note with a pin? -->
       <div class="next-show-details-card">
         <p class="next-show-details-important">
-          Friday January 15 @ 7PM
+          Saturday March 20
           <br />
-          Day Block Brewing
+          The Terminal Bar
         </p>
-        <p class="next-show-details">with The Paramedics</p>
+        <!-- <p class="next-show-details">with The Paramedics</p> -->
       </div>
     </div>
-    <div class="in-line-on-desktop">
-      <div class="photos">
-        <img class="hide-on-mobile" src="@/assets/violin.jpg" width="40%" />
-        <img src="@/assets/front-row.jpg" width="40%" />
-        <img class="hide-on-mobile" src="@/assets/still-into-you.jpg" width="40%" />
+    <div class="photos">
+      <img src="@/assets/photos/11-13-26/front-row.jpg" style="grid-area: photo-1" />
+      <img class="frame hide-on-mobile" style="grid-area: photo-2" src="@/assets/photos/11-13-26/violin.jpg" />
+      <img class="hide-on-mobile" style="grid-area: photo-3" src="@/assets/photos/11-13-26/holding-hands-cropped.jpg" />
+      <div class="bio-card" style="grid-area: bio">
+        <p class="bio">
+          Slow Potion is a five-piece cover band based in Minneapolis, Minnesota.
+          Don't be fooled by our name – we play upbeat songs you can't help but sing and dance along to!
+          <br />
+          With rock, pop, indie, and funk hits spanning the '80s to present day, our set has something for everyone.
+        </p>
       </div>
-      <p class="bio">
-        Slow Potion is a five-piece cover band based in Minneapolis, Minnesota.
-        Don't be fooled by our name – we play upbeat songs you can't help but sing and dance along to!
-        With rock, pop, indie, and funk hits spanning the '80s to present day, our set has something for everyone.
-      </p>
     </div>
+
     <div class="rediscover">
       <!-- TODO: svg of a record disc? -->
       <h2 class="subtitle">
@@ -56,18 +58,14 @@ main {
   text-align: center;
 }
 
+.home-title {
+  font-size: 4rem;
+}
+
 .logo {
   width: 6rem;
   height: 6rem;
   transform: rotate(340deg);
-}
-
-.title {
-  font-size: 96px;
-  text-align: center;
-  font-family: "Nosifer", sans-serif;
-  font-size: 4rem;
-  color: var(--deep-pink);
 }
 
 .landing {
@@ -78,6 +76,9 @@ main {
   justify-content: center;
   align-items: center;
   gap: 3rem;
+
+  /* Offsets #app padding so the content can be vertically centered */
+  margin-top: -2rem;
 }
 
 .next-show {
@@ -115,12 +116,12 @@ main {
 }
 
 /* Full-bleed photos: fill the widened .photos wrapper. */
-img {
+.photos img {
   display: block;
   width: 100%;
 }
 
-.bio {
+.bio-card {
   margin-bottom: 5rem;
 }
 
@@ -159,9 +160,9 @@ img {
 }
 
 @media (min-width: 1024px) {
-  .hide-on-desktop {
-    display: none;
-  }
+  /* .landing {
+    background-image: url("@/assets/purple-fluid.mp4");
+  } */
 
   .title {
     font-size: 7rem;
@@ -178,19 +179,34 @@ img {
     gap: 10rem;
   }
 
-  .in-line-on-desktop {
-    display: flex;
-    flex-direction: row;
+  .bio-card {
+    background-color: var(--translucent-black);
+    padding: 1rem;
+    border-radius: 1rem;
   }
 
-  .photos {
-    padding: 5rem;
-  }
+  /* .photos {
+    display: grid;
+    grid-template-columns: 7fr 3fr;
+    grid-template-areas:
+    "photo-1 photo-2"
+    "photo-1 photo-3"
+    "bio photo-3";
+  } */
 
-  .photos img {
+  /* .photos img {
     display: inline-block;
     width: 30vw;
-    border-radius: 10%;
+    border: 20px solid;
+    border-color: var(--light-pink);
+    border-radius: 1rem;
+    border-image-source: url('/dist/assets/potion-VhJajCEl.png');
+    border-image-slice: 1;
+  } */
+
+  .hide-on-desktop {
+    display: none;
   }
+
 }
 </style>

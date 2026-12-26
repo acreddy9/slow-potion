@@ -11,12 +11,17 @@ import NavBar from './components/NavBar.vue'
   <RouterView />
 
   <footer>
+    <p>Photo credits: 
+      <a href="https://www.instagram.com/lenscaplehnertz/" target="_blank" rel="noopener" class="photographer">
+        Sarah Lehnertz
+      </a>
+    </p>
     <p>&copy; Slow Potion 2026</p>
   </footer>
 </template>
 
 <style scoped>
-footer {
-  text-align: center;
+.photographer {
+  text-decoration: underline;
 }
 </style>

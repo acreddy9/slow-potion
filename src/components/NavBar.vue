@@ -5,7 +5,7 @@ import IconMenuOutline from '~icons/basil/menu-outline'
 import IconCancel from '~icons/fluent-mdl2/cancel'
 import SocialMedia from './SocialMedia.vue'
 import { ref, useTemplateRef, watch, onUnmounted } from 'vue'
-import useClickOutside from '@/main.ts'
+import useClickOutside from '@/composables/useClickOutside'
 
 const windowHeight = window.screen.availHeight
 
@@ -14,13 +14,18 @@ interface Tab {
   route: string
 }
 
-const tabs: Tab[] = router.getRoutes().map((route) => {
-  const name = route.name?.toString() ?? route.path
-  return {
-    name: name.charAt(0).toUpperCase() + name.slice(1),
-    route: route.path,
-  }
-})
+const tabs: Tab[] = router
+  .getRoutes()
+  // getRoutes() also returns the catch-all 404 route, which is registered
+  // for fallback rendering only and must not show up as a navigation tab.
+  .filter((route) => route.name !== 'not-found')
+  .map((route) => {
+    const name = route.name?.toString() ?? route.path
+    return {
+      name: name.charAt(0).toUpperCase() + name.slice(1),
+      route: route.path,
+    }
+  })
 
 const isSidebarVisible = ref(false)
 const sidebar = useTemplateRef("sidebar")
@@ -167,8 +172,7 @@ nav {
 }
 
 .tab.router-link-exact-active {
-  color: var(--deep-pink);
-  font-weight: bold;
+  text-decoration: underline;
 }
 
 .tab-tap-highlight {
@@ -199,7 +203,7 @@ nav {
 /* Desktop */
 @media (min-width: 1024px) {
   .top-bar {
-    position: absolute;
+    /* position: absolute; */
     top: 0;
     left: 0;
     line-height: 1.5;
@@ -221,7 +225,7 @@ nav {
 
   .tab {
     padding: 0.3rem 1rem;
-    border: 1px solid var(--white);
+    border: 1px solid transparent;
     border-radius: 30%;
   }
 
@@ -235,12 +239,17 @@ nav {
     background-color: var(--deep-pink);
     color: var(--white);
     font-weight: normal;
+    text-decoration: none;
   }
 
   .logo {
     width: 3rem;
     height: 3rem;
     transform: rotate(340deg);
+  }
+
+  .logo:hover {
+    transform: rotate(320deg);
   }
 
   .removed-on-desktop {

@@ -45,6 +45,18 @@ const router = createRouter({
         title: 'Contact | Slow Potion'
       },
     },
+    {
+      // Catch-all for paths that match no route above. Pairs with the
+      // dist/404.html copy (see the build-only script): GitHub Pages serves
+      // that copy for unknown paths, so deep links reach the app and land
+      // here instead of rendering a blank page.
+      path: '/:pathMatch(.*)*',
+      name: 'not-found',
+      component: () => import('../views/NotFoundView.vue'),
+      meta: {
+        title: 'Page Not Found | Slow Potion'
+      },
+    },
   ],
 })
 
