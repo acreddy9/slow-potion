@@ -172,8 +172,7 @@ nav {
 }
 
 .tab.router-link-exact-active {
-  color: var(--deep-pink);
-  font-weight: bold;
+  text-decoration: underline;
 }
 
 .tab-tap-highlight {
@@ -226,7 +225,7 @@ nav {
 
   .tab {
     padding: 0.3rem 1rem;
-    border: 1px solid var(--white);
+    border: 1px solid transparent;
     border-radius: 30%;
   }
 
@@ -240,6 +239,7 @@ nav {
     background-color: var(--deep-pink);
     color: var(--white);
     font-weight: normal;
+    text-decoration: none;
   }
 
   .logo {

@@ -46,12 +46,15 @@ const artists = [
   margin-top: 3rem;
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 1rem;
+  padding: 2rem;
+  background-color: var(--translucent-black);
+  border-radius: 1rem;
 }
 
 .artist {
-  width: 8rem;
+  width: 10rem;
+  text-align: center;
 }
-
-
 </style>

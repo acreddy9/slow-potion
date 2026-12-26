@@ -14,7 +14,7 @@ const photoModules = import.meta.glob(
 ) as Record<string, string>
 
 const photos = Object.entries(photoModules)
-  .sort(([pathA], [pathB]) => pathB.localeCompare(pathA)) // reverse chronological order
+  .sort(([pathA], [pathB]) => pathA.localeCompare(pathB))
   .map(([path, src]) => ({
     src,
     alt: (path.split('/').pop() ?? '').replace(/\.[^.]+$/, '').replace(/[-_]/g, ' '),
@@ -46,19 +46,24 @@ const photos = Object.entries(photoModules)
 */
 .photo-grid {
   column-count: 2;
-  column-gap: 1rem;
+  column-gap: 0.5rem;
 }
 
 .photo-grid img {
   display: block;
   width: 100%; /* height follows naturally, preserving aspect ratio */
-  margin-bottom: 1rem;
+  margin-bottom: 0.5rem;
   break-inside: avoid;
 }
 
 @media (min-width: 1024px) {
   .photo-grid {
     column-count: 3;
+    column-gap: 1rem;
+  }
+
+  .photo-grid img {
+    margin-bottom: 1rem;
   }
 }
 </style>
