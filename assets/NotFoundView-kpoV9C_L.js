@@ -1,0 +1,1 @@
+import{a as e,c as t,o as n,t as r}from"./index-ifHQXivY.js";var i={},a={class:`page`};function o(r,i){return t(),n(`div`,a,[...i[0]||=[e(`div`,{class:`page-header`},[e(`h1`,{class:`title`},`Page Not Found`)],-1),e(`div`,{class:`page-body`},[e(`p`,null,`Insert silly little game here`)],-1)]])}var s=r(i,[[`render`,o]]);export{s as default};
